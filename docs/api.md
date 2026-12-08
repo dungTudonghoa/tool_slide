@@ -1,10 +1,14 @@
-# Interfaces
+# CLI and interfaces
 
-Supported CLI:
+~~~bash
+tool-slide inspect /checkout/story.md
+tool-slide plan --source /checkout/story.md --output build/plan.json
+tool-slide render --plan build/plan.json --output build/slides.pptx
+tool-slide render --source /checkout/story.md --output build/slides.pptx
+~~~
 
-```bash
-tool-slide inspect story.md
-tool-slide render --source story.md --output build/deck.pptx
-```
+Plan creates a **new** JSON file and refuses overwriting an existing one. Render with plan checks source SHA and validates media/math/evidence references. --plan and --source are mutually exclusive.
 
-Planned (not implemented): `tool-slide plan` for AI-authored source-grounded slide plans, `tool-slide review` for render QA, and `--style styles/lab.yaml` for visual profiles. No network API, gRPC or protobuf is needed.
+Python API: read_story(path), create_plan(source, output), validated_sections(plan_path), render_plan(plan_path, output).
+
+No GitHub download, gRPC or web service is provided. Consumer must clone or check out the source project locally. Automated AI Markdown reviews, profile application and visual QA are planned.

@@ -1,5 +1,11 @@
 # Requirements
 
-Canonical input is a full Markdown story, including source-referenced images, diagrams, plots, equations, tables and evidence. The story is not manually split into slide slots. AI proposes slide structure and concise slide wording, without inventing claims, changing equations or substituting visuals. A universal presentation skill provides composition standards across all decks; visual-only profiles adjust colors, backgrounds, typography, logos, and footer for company, master's thesis and lab contexts. Export editable PPTX and leave final approval to human review in ONLYOFFICE.
+The Markdown story may live in **any project Git repository** alongside its diagrams, plots, citations, evidence and LaTeX. AI and the human author jointly review and improve the source Markdown before slide creation. Slides must be derived without inventing evidence or silently editing source materials.
 
-MVP implemented: Markdown headings, body text, PNG/JPG and literal LaTeX fallback. Unimplemented requirements: AI planning, provenance report, native math, theme rendering, SVG, layout QA. These remain future acceptance criteria.
+Separate the processes: Markdown source review → editable, source-grounded slide proposal → PowerPoint rendering → human ONLYOFFICE review.
+
+The tool must preserve links to source evidence and use original local image assets; source GitHub/commit metadata is recorded when available. The reusable slide skill governs composition; company, thesis and lab profiles change styling/background only.
+
+Implemented acceptance: Markdown can be read from a separate checkout, local images resolve relative to the source, reference links are extracted, a JSON plan is generated with source hash and optional GitHub origin, the plan can be adjusted by a reviewer, validated and rendered to PPTX without altering Markdown.
+
+Not implemented: automated AI Markdown editing, native math, theme application, SVG and visual QA.

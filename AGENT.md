@@ -29,7 +29,7 @@
 - Never invent facts, equations, images, citations, or figures absent from the Markdown story.
 - Ask the human when required intent is truly ambiguous.
 - Do not expand scope without approval.
-- AI may condense narrative into slide language only in the requested Markdown planning workflow.
+- AI may propose and review Markdown edits with its author before slide planning.
 - Do not invent new requirements.
 
 ## Rationale matters
@@ -68,7 +68,6 @@
 
 ## Safety
 - Never overwrite the input Markdown or source assets.
-- Never overwrite Markdown story or source images.
 - Never commit private documents.
 - Do not print secrets.
 - Do not attempt to bypass source data protection.
@@ -98,6 +97,7 @@
 - Do not claim visual fidelity from unit tests alone.
 
 ## Human AI workflow
+- Human authors and AI jointly review Markdown changes in the source repository.
 - Human runs and debugs on the actual workstation.
 - Human provides error logs and stack traces.
 - AI analyzes logs and proposes fixes.
@@ -115,7 +115,9 @@
 - Target: base slide skill governs composition independent of audience.
 - Target: profile changes visual styling and backgrounds only.
 - Target: renderer creates editable PPTX and visual QA artifacts.
-- No network API is part of the MVP.
+- A project repository checkout may own the Markdown and referenced images.
+- A reviewable slide plan separates source review from PPTX rendering.
+- Remote HTTP image fetching is unsupported in the baseline.
 
 ## Documentation maintenance
 - Update README for changed user workflows.
@@ -170,9 +172,11 @@
 - Preserve headings and argumentative flow when planning slides.
 - Keep the original narrative unchanged by generation.
 - Generate intermediate slide plans as reviewable text artifacts.
+- A plan may condense slide text, but not rewrite source Markdown.
 - Each slide records source references back to narrative sections.
 - Embedded images use paths relative to the Markdown file.
-- Copy image assets from source; never fabricate substitute visuals.
+- Resolve image assets relative to the checked-out Markdown source.
+- Record GitHub source permalink at an immutable commit where possible.
 - Mathematical expressions use source LaTeX without changing meaning.
 - If space is insufficient, split or request review; never silently omit evidence.
 
@@ -187,6 +191,7 @@
 - Keep styling independent from the source story.
 
 ## AI vs human responsibilities
+- AI reviews Markdown with the author before drafting slide content.
 - AI proposes slide segmentation, titles, concise copy and layout selection.
 - AI must cite each slide claim and asset back to the source Markdown.
 - Automated QA checks assets, equations, layout warnings and source coverage.

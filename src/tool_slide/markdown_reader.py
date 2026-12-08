@@ -5,6 +5,7 @@ from pathlib import Path
 from .errors import SlideToolError
 
 IMAGE = re.compile(r'!\[([^]]*)\]\(([^)]+)\)')
+LINK = re.compile(r'(?<!!)\[[^]]+\]\((https?://[^)]+)\)')
 
 @dataclass
 class Section:
@@ -13,6 +14,7 @@ class Section:
     body: list[str] = field(default_factory=list)
     images: list[str] = field(default_factory=list)
     equations: list[str] = field(default_factory=list)
+    references: list[str] = field(default_factory=list)
 
 
 def read_story(path: str | Path) -> list[Section]:
@@ -47,12 +49,15 @@ def read_story(path: str | Path) -> list[Section]:
         else:
             images = IMAGE.findall(line)
             for _, relative in images:
+                if relative.startswith(('https://', 'http://')):
+                    raise SlideToolError('Remote images require a local checkout and relative path')
                 target = (path.parent / relative).resolve()
                 if not target.is_file():
                     raise SlideToolError(f'Missing Markdown image on line {line_number}: {relative}')
                 if target.suffix.lower() not in {'.png', '.jpg', '.jpeg'}:
                     raise SlideToolError(f'Image type not yet supported in PPTX MVP: {relative}')
                 current.images.append(str(target))
+            current.references.extend(LINK.findall(stripped))
             rest = IMAGE.sub('', stripped).strip()
             if rest:
                 current.body.append(rest)

@@ -4,6 +4,7 @@ from pptx import Presentation
 from pptx.util import Inches, Pt
 from .errors import SlideToolError
 from .markdown_reader import read_story
+from .plan import validated_sections
 
 
 def add_section(deck, section):
@@ -26,10 +27,7 @@ def add_section(deck, section):
     return slide
 
 
-def render_story(source: str, output: str) -> int:
-    if Path(source).resolve() == Path(output).resolve():
-        raise SlideToolError('Cannot overwrite source Markdown')
-    sections = read_story(source)
+def render_sections(sections, output: str) -> int:
     deck = Presentation()
     deck.slide_width, deck.slide_height = Inches(13.333), Inches(7.5)
     for section in sections:
@@ -37,3 +35,17 @@ def render_story(source: str, output: str) -> int:
     Path(output).parent.mkdir(parents=True, exist_ok=True)
     deck.save(output)
     return len(sections)
+
+
+
+def render_story(source: str, output: str) -> int:
+    if Path(source).resolve() == Path(output).resolve():
+        raise SlideToolError("Cannot overwrite source Markdown")
+    return render_sections(read_story(source), output)
+
+
+def render_plan(plan_path: str, output: str) -> int:
+    source, slides = validated_sections(plan_path)
+    if Path(output).resolve() in {Path(plan_path).resolve(), source}:
+        raise SlideToolError("Output cannot overwrite the plan or Markdown source")
+    return render_sections(slides, output)

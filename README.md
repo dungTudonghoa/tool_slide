@@ -1,25 +1,20 @@
 # tool_slide
 
-**Markdown-first slide builder**: a complete presentation story in Markdown is the source of truth. The system is being designed to turn narrative prose, referenced figures, tables and LaTeX into concise PowerPoint slides. People primarily review the generated `.pptx` in ONLYOFFICE.
+Markdown-first slide builder. The **source of truth is the full presentation story** in a project-specific GitHub repository, with images, evidence links and LaTeX. AI and the human author review Markdown collaboratively, then separately review a slide proposal before producing PowerPoint. Humans review the PPTX in ONLYOFFICE.
 
-## Current executable baseline
+## Existing CLI baseline
 
-The present CLI is a **small deterministic baseline**, not yet the planned AI planner or fully designed renderer:
-
-```bash
+~~~bash
 uv sync --extra test
-uv run tool-slide inspect story.md
-uv run tool-slide render --source story.md --output build/story.pptx
+uv run tool-slide inspect /path/to/project/story.md
+uv run tool-slide plan --source /path/to/project/story.md --output build/plan.json
+# Review/edit plan.json with a human or AI editor.
+uv run tool-slide render --plan build/plan.json --output build/slides.pptx
 uv run pytest -q
-```
+~~~
 
-Use `#` or `##` headings to create draft slides. Paragraphs are inserted as visible text and PNG/JPG images referenced with `![caption](assets/image.png)` are embedded. Display LaTeX enclosed in `$$` is currently preserved as visible source notation with a `LaTeX:` prefix **rather than a professionally typeset Office equation**. The current draft renderer does not apply the style profiles, perform semantic AI condensation, insert SVG, render mathematical notation, or detect visual overflow. These are planned, not claimed working features.
+Source Markdown and local images **stay inside the original project**. The slide plan records source SHA-256, optional GitHub origin/commit permalink, original section lines, referenced equations, images and external evidence links. If Markdown changes after planning, the plan must be regenerated.
 
-## Intended product workflow
+Current planning is heading-based, **not** AI summarization. AI can work on review and rewriting externally, subject to human approval. The basic PPTX renderer supports text and local PNG/JPG (up to two per section); LaTeX is displayed as labeled literal source, not a typeset equation. Styling profiles, SVG and visual QA are not yet implemented.
 
-1. Human and AI work on a full `story.md` with source figures and equations.
-2. A universal slide skill guides AI to propose concise slide-language text while preserving all facts.
-3. A separate style profile changes branding/background for company, master's thesis, or lab presentations.
-4. PPTX renderer produces editable slides; visual QA and human ONLYOFFICE review follow.
-
-See `AGENT.md`, `docs/architect.md`, `docs/requirement.md`, `docs/design.md`, and `skills/slide-core/SKILL.md` for planned behavior. The code under `src/` is the ground truth.
+See AGENT.md, docs/architect.md, docs/data-format.md, docs/decisions/ and skills/slide-core/SKILL.md.
