@@ -1,2 +1,2 @@
 class SlideToolError(Exception):
-    """An actionable DOCX or PPTX validation error."""
+    """A source, asset, or slide rendering validation error."""

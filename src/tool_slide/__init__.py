@@ -1,1 +1,1 @@
-"""Fill existing PPTX templates from ONLYOFFICE Word documents."""
+"""Markdown-first presentation generator package."""

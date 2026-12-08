@@ -43,7 +43,7 @@
 - Use Markdown for design and requirements.
 - Use Mermaid for architecture diagrams.
 - Never use binary formats for documentation.
-- PPTX and DOCX are operational artifacts; Markdown can be primary presentation content.
+- Markdown is the single narrative source; PPTX is the derived review artifact.
 - Avoid sensitive screenshots or real presentation content in repository.
 
 ## Currently implemented behavior (Markdown baseline)
