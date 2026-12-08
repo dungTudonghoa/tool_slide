@@ -1,0 +1,7 @@
+id: company
+inherits: slide-core
+background: '#FFFFFF'
+primary: '#B91C1C'
+text: '#111827'
+font: Arial
+footer_page_numbers: true

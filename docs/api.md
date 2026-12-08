@@ -1,5 +1,10 @@
-# API
+# Interfaces
 
-CLI: `tool-slide inspect TEMPLATE.pptx`; `tool-slide fill --docx FILE.docx --template TEMPLATE.pptx --output OUT.pptx [--allow-unused]`.
+Supported CLI:
 
-Python functions: `extract_fields(path) -> dict[str,str]`, `placeholders(deck) -> set[str]`, `fill_template(source, fields, output, strict=True) -> int`. No gRPC, protobuf or remote API in scope.
+```bash
+tool-slide inspect story.md
+tool-slide render --source story.md --output build/deck.pptx
+```
+
+Planned (not implemented): `tool-slide plan` for AI-authored source-grounded slide plans, `tool-slide review` for render QA, and `--style styles/lab.yaml` for visual profiles. No network API, gRPC or protobuf is needed.

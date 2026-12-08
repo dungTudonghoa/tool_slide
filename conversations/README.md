@@ -1,3 +1,3 @@
-# Historical context
+# Context
 
-The earlier Markdown-to-new-PPTX proposal was rejected in favor of filling an existing `.pptx` template using content from an ONLYOFFICE-authored `.docx` document. Do not treat older proposals as approved scope.
+The product requirements evolved to a Markdown-only narrative-first slide tool. Older Office Word content input and manual placeholder mapping are intentionally removed. The future AI summarizes full narrative into slide language; universal slide rules and context-specific visual profiles remain separate.

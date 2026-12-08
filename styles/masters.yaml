@@ -1,0 +1,7 @@
+id: masters
+inherits: slide-core
+background: '#FFFFFF'
+primary: '#17365D'
+text: '#111827'
+font: Liberation Sans
+footer_page_numbers: true

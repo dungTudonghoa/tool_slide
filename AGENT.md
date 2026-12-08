@@ -1,9 +1,9 @@
 # AGENT.md — Rules for AI and human contributors
 
 ## Purpose
-- This repository fills an existing editable PPTX with text authored in ONLYOFFICE DOCX.
-- The PowerPoint template owns layout; DOCX owns prose.
-- Never generate a new slide layout implicitly.
+- The product goal is to turn a full Markdown presentation narrative into a concise PowerPoint deck.
+- Markdown owns story, facts, images, tables and LaTeX; the PPTX is derived output.
+- The implemented baseline parses Markdown into draft PPTX slides without AI planning.
 
 ## Mandatory reading order
 - Read AGENT.md first.
@@ -25,11 +25,11 @@
 - Explain any meaningful behavior mismatch.
 
 ## Explicit over implicit
-- Never guess which DOCX paragraph belongs to which slide.
-- Require exact marker mappings.
+- Markdown is the only content source; preserve provenance from narrative to slides.
+- Never invent facts, equations, images, citations, or figures absent from the Markdown story.
 - Ask the human when required intent is truly ambiguous.
 - Do not expand scope without approval.
-- Do not introduce AI rewriting automatically.
+- AI may condense narrative into slide language only in the requested Markdown planning workflow.
 - Do not invent new requirements.
 
 ## Rationale matters
@@ -43,36 +43,35 @@
 - Use Markdown for design and requirements.
 - Use Mermaid for architecture diagrams.
 - Never use binary formats for documentation.
-- PPTX and DOCX are operational input/output, not documentation artifacts.
+- PPTX and DOCX are operational artifacts; Markdown can be primary presentation content.
 - Avoid sensitive screenshots or real presentation content in repository.
 
-## MVP behavior
-- Read DOCX authored in ONLYOFFICE.
-- Use Heading 1 SLIDE: id to denote slide data.
-- Use Heading 2 FIELD: key to denote a text field.
-- Fill {{id.key}} inside PPTX text boxes.
-- Keep each marker in a single text run.
-- Support markers in table cells.
-- Report missing and unused fields.
+## Currently implemented behavior (Markdown baseline)
+- Read UTF-8 Markdown headings, paragraphs, images, and display LaTeX.
+- Detect invalid image paths and unclosed display math.
+- Render a basic editable PPTX from Markdown heading sections.
+- Preserve LaTeX verbatim as visibly labeled text, not typeset equations.
+- Support PNG/JPG; SVG and math rendering are future work.
+- Do not claim baseline performs AI slide planning or style rendering.
 - Produce a separate editable PPTX.
 - Use only local file operations.
 
 ## Non-goals
-- No generation of a new presentation from Markdown.
-- No automatic slide splitting or content synthesis.
-- No model-dependent inference.
+- Markdown story-to-slides and visual QA are not implemented yet.
+- Never claim planned behavior is tested or shipping.
+- Do not conflate format-independent slide planning with PPTX rendering.
 - No internal ONLYOFFICE plugin at this phase.
 - No network API, gRPC or protobuf service.
-- No password bypass or decryption of protected documents.
+- No reading protected or inaccessible source files without authorization.
 - No automatic overflow correction.
-- No theme or image replacement.
+- No unrequested semantic changes while applying theme or background profiles.
 
 ## Safety
-- Never overwrite source PPTX.
-- Never overwrite source DOCX.
+- Never overwrite the input Markdown or source assets.
+- Never overwrite Markdown story or source images.
 - Never commit private documents.
 - Do not print secrets.
-- Do not attempt to bypass document protection.
+- Do not attempt to bypass source data protection.
 - Validate before writing output.
 - Fail clearly on unsupported structures.
 - Keep editing deterministic.
@@ -89,13 +88,13 @@
 
 ## Testing
 - Write focused tests for changes.
-- Use synthetic DOCX and PPTX fixtures.
+- Use synthetic Markdown, images and PPTX fixtures.
 - Test valid replacement.
-- Test missing mappings.
-- Test unused mappings.
-- Test overwrite protection.
-- Test duplicate fields.
-- Test that source template stays unchanged.
+- Test missing images and invalid markup.
+- Test LaTeX source preservation.
+- Test output file generation.
+- Test that source Markdown stays unchanged.
+- Test content provenance as planning functionality arrives.
 - Do not claim visual fidelity from unit tests alone.
 
 ## Human AI workflow
@@ -108,13 +107,15 @@
 - AI should not claim remote actions it has not performed.
 
 ## Architecture
-- DOCX reader extracts mapped text.
-- PPTX scanner discovers placeholders.
-- Validator compares mappings.
-- Filler replaces whole marker text runs.
-- PPTX output is a new file.
-- CLI reports status and errors.
-- No database or network is necessary.
+- Implemented: Markdown reader extracts narrative sections and local image refs.
+- Implemented: simple PPTX renderer converts sections into basic draft slides.
+- Implemented: LaTeX is preserved literally until equation renderer exists.
+- Target: Markdown parser extracts structured narrative and media references.
+- Target: AI generates source-grounded slide plan and concise slide copy.
+- Target: base slide skill governs composition independent of audience.
+- Target: profile changes visual styling and backgrounds only.
+- Target: renderer creates editable PPTX and visual QA artifacts.
+- No network API is part of the MVP.
 
 ## Documentation maintenance
 - Update README for changed user workflows.
@@ -122,7 +123,7 @@
 - Update docs/design.md for layout behavior.
 - Update docs/requirement.md for scope.
 - Update docs/api.md for interface changes.
-- Update docs/data-format.md for marker syntax.
+- Update docs/data-format.md for Markdown story and planning schema.
 - Record design changes in docs/decisions/.
 - Keep documentation aligned with actual source.
 
@@ -141,11 +142,11 @@
 - Do not require root.
 - Keep dependencies pinned by future lockfiles when relevant.
 - Do not upload document contents to cloud services.
-- Use ONLYOFFICE for authoring and visual review.
+- Use ONLYOFFICE for final PowerPoint visual review.
 - Clearly report encrypted or malformed inputs.
 
 ## Definition of done
-- Mapped DOCX content appears in PPTX output.
+- Implemented baseline: Markdown content appears in a draft PPTX output.
 - Original deck is preserved.
 - Result remains editable.
 - Mapping failures are understandable.
@@ -156,7 +157,7 @@
 
 ## Review checklist
 - Is feature explicitly requested?
-- Does mapping remain deterministic?
+- Is every generated slide claim traceable to the Markdown story?
 - Are source files immutable?
 - Are errors understandable?
 - Is rationale documented?
@@ -164,3 +165,31 @@
 - Can human reproduce the workflow?
 - Did we avoid hidden behavior?
 
+## Target: Markdown narrative and reuse
+- A Markdown document is a complete story, not a manual slide-by-slide form.
+- Preserve headings and argumentative flow when planning slides.
+- Keep the original narrative unchanged by generation.
+- Generate intermediate slide plans as reviewable text artifacts.
+- Each slide records source references back to narrative sections.
+- Embedded images use paths relative to the Markdown file.
+- Copy image assets from source; never fabricate substitute visuals.
+- Mathematical expressions use source LaTeX without changing meaning.
+- If space is insufficient, split or request review; never silently omit evidence.
+
+## Target: style layering
+- skills/slide-core/SKILL.md defines universal slide composition rules.
+- styles/*.yaml define contextual visual profiles.
+- Examples are company, master's thesis, and lab presentation.
+- Style profiles may change background, colors, typography, logo and footer.
+- Style profiles must not silently change facts, formulas or citations.
+- Prefer a compact set of stable reusable slide layouts.
+- Review visual output with a human in ONLYOFFICE.
+- Keep styling independent from the source story.
+
+## AI vs human responsibilities
+- AI proposes slide segmentation, titles, concise copy and layout selection.
+- AI must cite each slide claim and asset back to the source Markdown.
+- Automated QA checks assets, equations, layout warnings and source coverage.
+- Humans approve the narrative, conclusions, layout and final PPTX.
+- Review feedback should be translated into changes in source or profile.
+- Never silently modify an approved narrative while applying a profile.
