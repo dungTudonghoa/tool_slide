@@ -27,3 +27,20 @@ def test_no_overwrite(tmp_path):
     Presentation().save(p)
     with pytest.raises(SlideToolError, match="Output must differ"):
         fill_template(p, {}, p)
+
+def test_missing_mapping_fails_before_writing(tmp_path):
+    template = tmp_path / 'template.pptx'
+    out = tmp_path / 'result.pptx'
+    prs = Presentation()
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    slide.shapes.add_textbox(0, 0, 4000000, 1000000).text = '{{intro.title}}'
+    prs.save(template)
+    with pytest.raises(SlideToolError, match='Missing fields'):
+        fill_template(template, {}, out)
+    assert not out.exists()
+
+def test_unused_mapping_rejected(tmp_path):
+    template = tmp_path / 'empty.pptx'
+    Presentation().save(template)
+    with pytest.raises(SlideToolError, match='Unused fields'):
+        fill_template(template, {'intro.title': 'x'}, tmp_path/'result.pptx')
