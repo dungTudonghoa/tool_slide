@@ -182,6 +182,9 @@
 
 ## Target: style layering
 - skills/slide-core/SKILL.md defines universal slide composition rules.
+- Read skills/slide-core/references/presentation-style.md for story-led presentation standards: one takeaway per slide, large sans-serif type, generous whitespace, minimal bullets and high contrast.
+- Treat these as planning/review targets; do not claim baseline implements automatic animation, reveal, video, speaker notes, or visual QA.
+- Avoid recurring logos/dates and nonessential footer elements by default; context-specific requirements need explicit justification.
 - styles/*.yaml define contextual visual profiles.
 - Examples are company, master's thesis, and lab presentation.
 - Style profiles may change background, colors, typography, logo and footer.
