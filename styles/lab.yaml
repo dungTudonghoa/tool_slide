@@ -1,0 +1,7 @@
+id: lab
+inherits: slide-core
+background: '#F8FAFC'
+primary: '#0F766E'
+text: '#0F172A'
+font: Liberation Sans
+footer_page_numbers: true
